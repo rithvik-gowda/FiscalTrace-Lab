@@ -1,0 +1,22 @@
+issuer,metric,statement_row,2023,2024,2025
+AAPL,revenue,"Total net sales",383285,391035,416161
+AAPL,cost,"Total cost of sales",214137,210352,220960
+AAPL,operating,"Operating income",114301,123216,133050
+AAPL,other,"Other income/(expense), net",-565,269,-321
+AAPL,pretax,"Income before provision for income taxes",113736,123485,132729
+AAPL,tax,"Provision for income taxes",16741,29749,20719
+AAPL,net,"Net income",96995,93736,112010
+MSFT,revenue,"Total revenue",211915,245122,281724
+MSFT,cost,"Total cost of revenue",65863,74114,87831
+MSFT,operating,"Operating income",88523,109433,128528
+MSFT,other,"Other income (expense), net",788,-1646,-4901
+MSFT,pretax,"Income before income taxes",89311,107787,123627
+MSFT,tax,"Provision for income taxes",16950,19651,21795
+MSFT,net,"Net income",72361,88136,101832
+GOOG,revenue,"Revenues",307394,350018,402836
+GOOG,cost,"Cost of revenues",133332,146306,162535
+GOOG,operating,"Income from operations",84293,112390,129039
+GOOG,other,"Other income (expense), net",1424,7425,29787
+GOOG,pretax,"Income before income taxes",85717,119815,158826
+GOOG,tax,"Provision for income taxes",11922,19697,26656
+GOOG,net,"Net income",73795,100118,132170

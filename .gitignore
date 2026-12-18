@@ -1,0 +1,18 @@
+# Local development and generated output
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+.venv/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.openai/
+
+# Personal interview notes
+INTERVIEW.md
+WALKTHROUGH.md

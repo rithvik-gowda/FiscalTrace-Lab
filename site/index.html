@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check Apple, Microsoft and Alphabet annual figures, margins and growth against SEC filings. See the source rows and reproduce the calculation.">
+  <title>FiscalTrace Lab · Financial claim checker</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="verify.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><img src="mark.svg" alt="" width="34" height="34">FiscalTrace <span>Lab</span></div>
+    <button id="info" class="quiet" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Method &amp; sources</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1>Financial claim verification</h1>
+    <p class="scope">SEC Form 10-K <span>/</span> FY2023–2025</p>
+  </div>
+  <noscript>Enable JavaScript to check a claim. All calculations run in this browser.</noscript>
+  <div class="layout">
+    <section class="input" aria-labelledby="claim">
+      <h2 id="claim">Claim details</h2>
+      <form id="form" novalidate autocomplete="off">
+        <div class="pair">
+          <label>Company<select id="ticker"></select></label>
+          <label>Fiscal year<select id="year"><option>2025</option><option>2024</option><option>2023</option></select></label>
+        </div>
+        <label>Metric<select id="metric"></select></label>
+        <div class="pair amount">
+          <label>Claimed value<input id="value" type="text" inputmode="decimal" maxlength="32" spellcheck="false" aria-describedby="hint error"></label>
+          <label>Unit<select id="unit"></select></label>
+        </div>
+        <p class="small" id="hint"></p>
+        <p id="error" role="alert"></p>
+        <button class="primary" type="submit">Check claim</button>
+      </form>
+      <div class="examples">
+        <h3>Example claims</h3>
+        <div id="samples">
+          <button data-id="0">Margin</button>
+          <button data-id="3">Growth</button>
+          <button data-id="1">Wrong unit</button>
+          <button data-id="2">Wrong year</button>
+        </div>
+      </div>
+    </section>
+    <section class="result" aria-labelledby="resultTitle">
+      <div class="bar heading"><h2 id="resultTitle">Verification result</h2>
+        <button id="copy" class="quiet" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg> Copy result</button>
+      </div>
+      <div id="response" role="status" tabindex="-1" aria-atomic="true">
+        <div id="verdict"><div class="flag"><span id="icon" aria-hidden="true"></span><strong id="status"></strong></div><p id="reason"></p></div>
+        <div id="detail" hidden>
+          <div class="numbers"><div><h3>Claimed</h3><b id="claimed"></b></div><div><h3 id="referenceLabel"></h3><b id="reference"></b></div></div>
+          <div class="calculation">
+            <h3 id="methodLabel">Calculation</h3>
+            <p id="formula"></p>
+            <p id="equation"></p>
+          </div>
+          <div class="bar evidence"><h3>Filing evidence</h3><span class="small">USD millions</span></div>
+          <table aria-label="Consolidated statement rows, USD millions"><thead><tr><th scope="col">Statement line</th><th scope="col">Period</th><th scope="col">Amount</th></tr></thead><tbody id="rows"></tbody></table>
+          <div class="citation">
+            <svg width="16" height="18" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 1h9l5 5v13H2zM11 1v6h5M5 10h8M5 14h6"/></svg>
+            <a id="table" target="_blank" rel="noopener noreferrer">SEC statement</a>
+            <a id="source" target="_blank" rel="noopener noreferrer"></a>
+            <p id="location" class="small"></p>
+          </div>
+        </div>
+      </div>
+      <textarea id="receipt" aria-label="Result to copy" readonly hidden></textarea>
+    </section>
+  </div>
+  <footer><span>Fixed annual data for Apple, Microsoft and Alphabet. No live feed.</span><span>Checks use formulas in your browser. No AI model runs.</span></footer>
+</main>
+<dialog id="method" aria-labelledby="dialogTitle">
+  <div class="bar"><h2 id="dialogTitle">Method &amp; sources</h2><button id="dismiss" aria-label="Close" autofocus>×</button></div>
+  <p>Choose the issuer, fiscal year and metric. Type a number without a currency or percent sign. M means millions of US dollars and B means billions. A company’s fiscal year may differ from the calendar year.</p>
+  <h3>What the check covers</h3>
+  <p>You select a claim from a report or AI answer. The same inputs always produce the same result using saved figures and arithmetic. No AI model reads your input. The tool cannot interpret prose, validate a forecast or establish whether the rest of an answer is reliable.</p>
+  <h3>How a decision works</h3>
+  <p>We use consolidated annual figures in the FY2025 10-K, including its two comparison years. Each amount was checked against a second document from the same company. These saved figures do not update automatically.</p>
+  <p>An exact match equals the stored amount or ratio. A rounded match agrees at the precision you entered. For example, 32% and 32.00% can give different decisions. Halfway values round away from zero. Rates display up to six decimals. A match cannot establish more precision than the source provides.</p>
+  <p>Gross margin uses revenue less cost of revenue. Operating and net margins use operating and net income respectively. Each divides by revenue. Growth divides the change in revenue by prior-year revenue. Multiply by 100 for percentages.</p>
+  <p>We use reported periods without adjusting for week count. Apple FY2023 had 53 weeks, versus 52 in FY2024 and FY2025. Growth for FY2023 requires data outside this sample.</p>
+  <h3>Original filings and cross-checks</h3>
+  <div id="links"></div>
+  <p class="small">Links open external sites. This tool checks a single structured number. Review the original statement and context before relying on an answer.</p>
+</dialog>
+</body>
+</html>
